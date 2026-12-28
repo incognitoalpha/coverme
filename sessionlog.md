@@ -145,7 +145,7 @@ Blocked: `- BLOCKED <ID> | reason | what is needed`
 - Next 3 steps: P0.3.5 add prompt tests and verify worker/coworker prompts; tick P0.3 with evidence; commit/push
 
 - DONE P0.3.5 | 2026-12-28 | Refined worker/coworker system prompts (AI disclosure first reply, server-only tools/ids, strict coworker privacy no absent worker/reason, conditional goes to manager approval, stop calling me handling, silence/off-topic/unclear rules); added test/prompts.test.ts 4 tests; `npm test` 7 files 40 passed, typecheck and lint passed
-- DONE P0.3 | 2026-12-28 | All subtasks P0.3.1-P0.3.5 ticked and tests T-02, T-03 ticked with evidence; `py -3 check_progress.py` reports 15/97 ticked, no problems
+- DONE P0.3 | 2026-12-28 | All subtasks P0.3.1-P0.3.5 ticked and tests T-02, T-03 ticked with evidence; `py -3 check_progress.py` reports 14/97 ticked, no problems
 
 ## Handoff 10 | 2026-12-28
 - Reason: end of task; Phase 0 agent work complete (only human P0.1 items remain)
