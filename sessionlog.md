@@ -62,3 +62,16 @@ Blocked: `- BLOCKED <ID> | reason | what is needed`
 - How to run: `py -3 check_progress.py`
 - Waiting on the user: P0.1.1 to P0.1.5
 - Next 3 steps: P0.2.4 set up TypeScript, linting and test runner; verify T-01; P0.3.1 DB schema and seed data
+
+- DONE P0.2.4 | 2026-12-28 | Added package.json, tsconfig.json, tsconfig.build.json, eslint.config.js, vitest.config.ts, src/health.ts, src/index.ts, test/health.test.ts; `npm run typecheck`, `npm run lint`, `npm test` (1 test passed) and `npm run build` + `node dist/index.js` all succeeded
+
+## Handoff 4 | 2026-12-28
+- Reason: end of task
+- Current task: P0.2.4 done; next verify T-01 and tick P0.2
+- Done this session: P0.2.1, P0.2.2, P0.2.3, P0.2.4
+- Files changed: package.json, package-lock.json, tsconfig.json, tsconfig.build.json, eslint.config.js, vitest.config.ts, src/health.ts, src/index.ts, test/health.test.ts, prd.md, sessionlog.md
+- Decisions and why: ESM + NodeNext, strict TypeScript 5.9.3 (typescript-eslint requires <6.1), ESLint 9 flat config, Vitest 4.0.14; exact pins for TS/ESLint/typescript-eslint/Vitest avoid an npm arborist crash seen with floating ranges
+- Failing tests or known bugs: none
+- How to run: `npm install`, `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`
+- Waiting on the user: P0.1.1 to P0.1.5
+- Next 3 steps: verify T-01 in fresh clone and scan git history for secrets; tick T-01 and P0.2; start P0.3.1 DB schema and seed data
