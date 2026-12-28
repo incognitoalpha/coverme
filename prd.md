@@ -120,7 +120,7 @@ Payroll, multiple workplaces, calendar integrations, user accounts, languages ot
 - [ ] **P0.2** Repository (tests: T-01)
   - [x] **P0.2.1** Create a public repo with an OSI license visible in the About section
   - [x] **P0.2.2** Add `.gitignore`, `.env.example` and a README stub
-  - [ ] **P0.2.3** Put `prd.md`, `sessionlog.md`, `AGENTS.md` and `check_progress.py` in the root
+  - [x] **P0.2.3** Put `prd.md`, `sessionlog.md`, `AGENTS.md` and `check_progress.py` in the root
   - [ ] **P0.2.4** Set up TypeScript, linting and a test runner
 - [ ] **P0.3** Core logic without phone calls (tests: T-02, T-03)
   - [ ] **P0.3.1** Database schema and fictional seed data

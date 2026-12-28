@@ -49,3 +49,16 @@ Blocked: `- BLOCKED <ID> | reason | what is needed`
 - How to run: `py -3 check_progress.py`
 - Waiting on the user: P0.1.1 to P0.1.5
 - Next 3 steps: P0.2.3 commit prd/sessionlog/AGENTS/check_progress; P0.2.4 TypeScript/lint/test setup; P0.3.1 DB schema and seed data
+
+- DONE P0.2.3 | 2026-12-28 | prd.md, sessionlog.md, AGENTS.md, check_progress.py committed to root (commit 45447bb) and confirmed via GitHub contents API at repo root
+
+## Handoff 3 | 2026-12-28
+- Reason: end of task
+- Current task: P0.2.3 done; next task P0.2.4
+- Done this session: P0.2.1, P0.2.2, P0.2.3
+- Files changed: prd.md, sessionlog.md
+- Decisions and why: project docs already existed locally; committed and verified in the remote repo root
+- Failing tests or known bugs: none
+- How to run: `py -3 check_progress.py`
+- Waiting on the user: P0.1.1 to P0.1.5
+- Next 3 steps: P0.2.4 set up TypeScript, linting and test runner; verify T-01; P0.3.1 DB schema and seed data
