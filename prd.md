@@ -122,12 +122,12 @@ Payroll, multiple workplaces, calendar integrations, user accounts, languages ot
   - [x] **P0.2.2** Add `.gitignore`, `.env.example` and a README stub
   - [x] **P0.2.3** Put `prd.md`, `sessionlog.md`, `AGENTS.md` and `check_progress.py` in the root
   - [x] **P0.2.4** Set up TypeScript, linting and a test runner
-- [ ] **P0.3** Core logic without phone calls (tests: T-02, T-03)
+- [x] **P0.3** Core logic without phone calls (tests: T-02, T-03)
   - [x] **P0.3.1** Database schema and fictional seed data
   - [x] **P0.3.2** Shift state machine
   - [x] **P0.3.3** LLM adapter and tools with server-side validation
   - [x] **P0.3.4** Text chat simulator for both call types
-  - [ ] **P0.3.5** System prompts for worker and coworker calls
+  - [x] **P0.3.5** System prompts for worker and coworker calls
 
 ### Phase 1: Live calls (Jan 4 to 10)
 - [ ] **P1.1** Inbound call (tests: T-04, T-05)

@@ -143,3 +143,17 @@ Blocked: `- BLOCKED <ID> | reason | what is needed`
 - How to run: `npm test`; `npm run chat -- worker`; `npm run chat -- coworker` (needs LLM values in .env for real replies)
 - Waiting on the user: P0.1.1 to P0.1.5
 - Next 3 steps: P0.3.5 add prompt tests and verify worker/coworker prompts; tick P0.3 with evidence; commit/push
+
+- DONE P0.3.5 | 2026-12-28 | Refined worker/coworker system prompts (AI disclosure first reply, server-only tools/ids, strict coworker privacy no absent worker/reason, conditional goes to manager approval, stop calling me handling, silence/off-topic/unclear rules); added test/prompts.test.ts 4 tests; `npm test` 7 files 40 passed, typecheck and lint passed
+- DONE P0.3 | 2026-12-28 | All subtasks P0.3.1-P0.3.5 ticked and tests T-02, T-03 ticked with evidence; `py -3 check_progress.py` reports 15/97 ticked, no problems
+
+## Handoff 10 | 2026-12-28
+- Reason: end of task; Phase 0 agent work complete (only human P0.1 items remain)
+- Current task: P0.3.5 and P0.3 verified; next unblocked phase is Phase 1 (P1.1 requires signaling/tunnel; P1.1.4 is HUMAN; Twilio/MCP account items P0.1.1-P0.1.5 still waiting on user)
+- Done this session: P0.2.1-P0.2.4, P0.2, T-01, P0.3.1-P0.3.5, P0.3, T-02, T-03
+- Files changed: src/agent/prompts.ts, test/prompts.test.ts, prd.md, sessionlog.md (plus earlier Phase 0 files)
+- Decisions and why: prompt tests assert the safety/privacy/disclosure clauses; uncommon silent/unclear cases documented in prompt now, deeper code handling planned P2.1/P2.2
+- Failing tests or known bugs: none
+- How to run: `npm install`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run db:seed`, `npm run chat -- worker|coworker`, `py -3 check_progress.py`
+- Waiting on the user: P0.1.1-P0.1.5 (Twilio account, Devpost registration, $25 code form, account upgrade/Conversation Relay onboarding, LLM API access/spending limit)
+- Next 3 steps: user completes P0.1.x; P1.1.1 public HTTPS/WSS tunnel; P1.1.2 Conversation Relay webhook; P1.1.3 Twilio signature validation
