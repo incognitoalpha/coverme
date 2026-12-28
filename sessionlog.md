@@ -76,6 +76,7 @@ Blocked: `- BLOCKED <ID> | reason | what is needed`
 - Waiting on the user: P0.1.1 to P0.1.5
 - Next 3 steps: verify T-01 in fresh clone and scan git history for secrets; tick T-01 and P0.2; start P0.3.1 DB schema and seed data
 
+- DONE P0.2 | 2026-12-28 | All subtasks P0.2.1-P0.2.4 and T-01 verified; public repo at https://github.com/incognitoalpha/coverme passes fresh clone install/typecheck/lint/test/build
 - DONE T-01 | 2026-12-28 | Fresh clone from https://github.com/incognitoalpha/coverme.git into temp dir: npm install added 198 packages; typecheck, lint, test (1 passed) and build all passed. Scanned 6 commits: 0 tracked/history .env files; 0 hits for Twilio SID/key, GitHub token, Anthropic/OpenAI key, AWS key, private key, real Twilio auth token patterns
 
 ## Handoff 5 | 2026-12-28
