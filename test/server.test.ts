@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import WebSocket from "ws";
 import { buildApp, type CoverMeApp } from "../src/app.js";
+import { signRelay, TEST_AUTH_TOKEN, TEST_PUBLIC_BASE_URL } from "./helpers.js";
 
 function waitForOpen(ws: WebSocket): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -34,12 +35,14 @@ describe("server scaffold", () => {
     expect(response.json()).toEqual({ status: "ok", service: "coverme" });
   });
 
-  it("accepts WebSocket upgrades on /ws and rejects other paths", async () => {
-    app = buildApp();
+  it("accepts signed WebSocket upgrades on /ws and rejects other paths", async () => {
+    app = buildApp({ publicBaseUrl: TEST_PUBLIC_BASE_URL, twilioAuthToken: TEST_AUTH_TOKEN });
     const address = await app.fastify.listen({ port: 0, host: "127.0.0.1" });
     const wsBase = address.replace(/^http/, "ws");
 
-    const open = new WebSocket(`${wsBase}/ws`);
+    const open = new WebSocket(`${wsBase}/ws`, {
+      headers: { "X-Twilio-Signature": signRelay() },
+    });
     await waitForOpen(open);
     expect(open.readyState).toBe(WebSocket.OPEN);
     open.close();
@@ -55,6 +58,5 @@ describe("server scaffold", () => {
       });
     });
     expect(statusCode).toBe(404);
-    rejected.terminate();
   });
 });

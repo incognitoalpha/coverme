@@ -4,15 +4,15 @@ import type { IncomingMessage } from "node:http";
 import type { Duplex } from "node:stream";
 import { WebSocketServer } from "ws";
 import { health } from "./health.js";
-import { buildRelayTwiml, DEFAULT_WS_PATH } from "./voice/twiml.js";
-
-export { DEFAULT_WS_PATH };
+import { headerValue, isValidRelaySignature, isValidWebhookSignature } from "./voice/signature.js";
+import { buildRelayTwiml, DEFAULT_WS_PATH, websocketUrlFromPublicBase } from "./voice/twiml.js";
 
 export interface BuildAppOptions {
   logger?: boolean;
   wsPath?: string;
   publicBaseUrl?: string;
   welcomeGreeting?: string;
+  twilioAuthToken?: string;
 }
 
 export interface CoverMeApp {
@@ -21,21 +21,47 @@ export interface CoverMeApp {
   close(): Promise<void>;
 }
 
+function rejectUpgrade(socket: Duplex, statusCode: number, statusText: string): void {
+  socket.write(`HTTP/1.1 ${statusCode} ${statusText}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`);
+  socket.destroy();
+}
+
 export function buildApp(options: BuildAppOptions = {}): CoverMeApp {
   const fastify = Fastify({ logger: options.logger ?? false });
   fastify.register(formbody);
 
+  const publicBaseUrl = (): string | undefined => options.publicBaseUrl ?? process.env.PUBLIC_BASE_URL;
+  const twilioAuthToken = (): string | undefined =>
+    options.twilioAuthToken ?? process.env.TWILIO_AUTH_TOKEN;
+
   fastify.get("/health", async () => health());
 
   fastify.post("/voice", async (request, reply) => {
-    const publicBaseUrl = options.publicBaseUrl ?? process.env.PUBLIC_BASE_URL;
-    if (!publicBaseUrl) {
-      reply.code(500).type("text/plain").send("PUBLIC_BASE_URL is not configured");
+    const baseUrl = publicBaseUrl();
+    const authToken = twilioAuthToken();
+    if (!baseUrl || !authToken) {
+      reply.code(500).type("text/plain").send("PUBLIC_BASE_URL and TWILIO_AUTH_TOKEN must be configured");
       return;
     }
+
+    let webhookUrl: string;
+    try {
+      webhookUrl = new URL("/voice", baseUrl).toString();
+    } catch {
+      reply.code(500).type("text/plain").send("PUBLIC_BASE_URL must be a valid https URL");
+      return;
+    }
+
+    const signature = headerValue(request.headers["x-twilio-signature"]);
+    if (!isValidWebhookSignature({ authToken, signature, url: webhookUrl, body: request.body })) {
+      request.log.warn("Rejected voice webhook with invalid Twilio signature");
+      reply.code(403).type("text/plain").send("Invalid Twilio signature");
+      return;
+    }
+
     try {
       const xml = buildRelayTwiml({
-        publicBaseUrl,
+        publicBaseUrl: baseUrl,
         wsPath: options.wsPath,
         welcomeGreeting: options.welcomeGreeting,
       });
@@ -61,8 +87,28 @@ export function buildApp(options: BuildAppOptions = {}): CoverMeApp {
   fastify.server.on("upgrade", (request: IncomingMessage, socket: Duplex, head: Buffer) => {
     const pathname = new URL(request.url ?? "/", "http://localhost").pathname;
     if (pathname !== wsPath) {
-      socket.write("HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n");
-      socket.destroy();
+      rejectUpgrade(socket, 404, "Not Found");
+      return;
+    }
+
+    const baseUrl = publicBaseUrl();
+    const authToken = twilioAuthToken();
+    if (!baseUrl || !authToken) {
+      rejectUpgrade(socket, 500, "Internal Server Error");
+      return;
+    }
+
+    let wssUrl: string;
+    try {
+      wssUrl = websocketUrlFromPublicBase(baseUrl, wsPath);
+    } catch {
+      rejectUpgrade(socket, 500, "Internal Server Error");
+      return;
+    }
+
+    const signature = headerValue(request.headers["x-twilio-signature"]);
+    if (!isValidRelaySignature({ authToken, signature, wssUrl })) {
+      rejectUpgrade(socket, 403, "Forbidden");
       return;
     }
 

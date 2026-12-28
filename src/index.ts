@@ -8,7 +8,11 @@ if (existsSync(".env")) {
 const port = Number(process.env.PORT ?? 3000);
 const host = process.env.HOST ?? "0.0.0.0";
 
-const app = buildApp({ logger: true, publicBaseUrl: process.env.PUBLIC_BASE_URL });
+const app = buildApp({
+  logger: true,
+  publicBaseUrl: process.env.PUBLIC_BASE_URL,
+  twilioAuthToken: process.env.TWILIO_AUTH_TOKEN,
+});
 
 async function shutdown(): Promise<void> {
   await app.close();

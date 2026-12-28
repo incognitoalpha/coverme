@@ -133,7 +133,7 @@ Payroll, multiple workplaces, calendar integrations, user accounts, languages ot
 - [ ] **P1.1** Inbound call (tests: T-04, T-05)
   - [x] **P1.1.1** Public HTTPS and WSS tunnel
   - [x] **P1.1.2** Voice webhook returning Conversation Relay TwiML
-  - [ ] **P1.1.3** Validate `X-Twilio-Signature` on the webhook and the WebSocket
+  - [x] **P1.1.3** Validate `X-Twilio-Signature` on the webhook and the WebSocket
   - [ ] **P1.1.4** [HUMAN] Approve and buy a US voice number
 - [ ] **P1.2** Conversation (tests: T-06, T-07)
   - [ ] **P1.2.1** Handle `setup`, `prompt`, `interrupt`, `dtmf` and `error` messages
@@ -228,7 +228,7 @@ Tick a test only after it passes. Re-run automated tests after every change.
 - [x] **T-01** Clean install and no secrets
 - [x] **T-02** State machine
 - [x] **T-03** Tool validation
-- [ ] **T-04** Signature validation
+- [x] **T-04** Signature validation
 - [ ] **T-05** Greeting
 - [ ] **T-06** Absence report
 - [ ] **T-07** Interruption

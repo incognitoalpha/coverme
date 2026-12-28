@@ -183,3 +183,17 @@ Blocked: `- BLOCKED <ID> | reason | what is needed`
 - How to run: `npm test`; `npm run build`; set PORT (default 3000) and PUBLIC_BASE_URL, `node dist/index.js`, then POST form-encoded /voice; `cloudflared tunnel --url http://127.0.0.1:3000 --no-autoupdate`
 - Waiting on the user: P0.1.1-P0.1.5; P1.1.4 [HUMAN] approve and buy a US voice number
 - Next 3 steps: P1.1.3 validate X-Twilio-Signature on POST /voice and on `/ws` upgrade, verify T-04; P1.2.1 handle setup/prompt/interrupt/dtmf/error WebSocket messages; P1.2.2 stream reply tokens with last: true
+
+- DONE P1.1.3 | 2026-12-28 | Added src/voice/signature.ts using twilio.validateRequest: POST /voice validates X-Twilio-Signature over configured https PUBLIC_BASE_URL/voice plus parsed form params (403 on bad/missing, 500 if PUBLIC_BASE_URL or TWILIO_AUTH_TOKEN missing); /ws upgrade validates signature over wss URL or its https form (403 bad/missing, 500 unconfigured, 404 wrong path); documented Twilio WebSocket handshake signing from current Conversation Relay onboarding/websocket-messages docs; `npm test` 10 files 54 passed, typecheck/lint passed
+- DONE T-04 | 2026-12-28 | test/signatureValidation.test.ts: valid webhook signature accepted (200 TwiML), missing/wrong-token/wrong-URL/tampered webhook signatures rejected 403 with no TwiML; valid WebSocket signature over wss and https forms accepted 101, missing/wrong-token/wrong-URL/malformed WebSocket signatures rejected 403, unconfigured token rejected 500; test/voiceWebhook.test.ts and test/server.test.ts updated to signed requests; all 54 tests pass
+
+## Handoff 13 | 2026-12-28
+- Reason: end of task
+- Current task: P1.1.3 and T-04 verified; P1.1.4 [HUMAN] remains blocked; next agent task P1.2.1 Conversation Relay WebSocket message handling
+- Done this session: P1.1.1, P1.1.2, P1.1.3, T-04 (Phase 0 agent work completed earlier in session)
+- Files changed: src/voice/signature.ts, src/app.ts, src/index.ts, test/helpers.ts, test/server.test.ts, test/voiceWebhook.test.ts, test/signatureValidation.test.ts, prd.md, sessionlog.md
+- Decisions and why: SDK validateRequest used rather than custom HMAC; signed URL derived from PUBLIC_BASE_URL (never forwarded host headers); fail-closed when auth token missing; WebSocket accepts signature over wss URL (Twilio signs TwiML wss URL) and https form for compatibility; webhook requires form fields as strings and rejects other shapes
+- Failing tests or known bugs: none; not yet tested against a real Twilio call (awaiting P0.1.x/P1.1.4)
+- How to run: `npm test`; `npm run typecheck`; `npm run lint`; with PUBLIC_BASE_URL and TWILIO_AUTH_TOKEN set plus `node dist/index.js`, signed POST /voice returns TwiML and signed wss /ws upgrade succeeds
+- Waiting on the user: P0.1.1-P0.1.5; P1.1.4 [HUMAN] approve and buy a US voice number; P1.4.4 [HUMAN] check voice geographic permissions
+- Next 3 steps: P1.2.1 handle setup/prompt/interrupt/dtmf/error messages on /ws with zod schemas; P1.2.2 stream reply tokens and finish with last: true; P1.2.3 cancel generation on interrupt and keep only heard text in history

@@ -5,6 +5,18 @@ import {
   buildRelayTwiml,
   websocketUrlFromPublicBase,
 } from "../src/voice/twiml.js";
+import {
+  signWebhook,
+  TEST_AUTH_TOKEN,
+  TEST_PUBLIC_BASE_URL,
+  TEST_VOICE_WEBHOOK_URL,
+} from "./helpers.js";
+
+const FORM_PARAMS = {
+  CallSid: "CA00000000000000000000000000000000",
+  From: "+15555550101",
+  To: "+15555550100",
+};
 
 describe("Conversation Relay TwiML", () => {
   it("derives a wss URL from the https public base URL", () => {
@@ -45,13 +57,16 @@ describe("POST /voice webhook", () => {
     app = undefined;
   });
 
-  it("returns Conversation Relay TwiML for a form-encoded Twilio request", async () => {
-    app = buildApp({ publicBaseUrl: "https://coverme.example.com" });
+  it("returns Conversation Relay TwiML for a signed form-encoded Twilio request", async () => {
+    app = buildApp({ publicBaseUrl: TEST_PUBLIC_BASE_URL, twilioAuthToken: TEST_AUTH_TOKEN });
     const response = await app.fastify.inject({
       method: "POST",
       url: "/voice",
-      headers: { "content-type": "application/x-www-form-urlencoded" },
-      payload: "CallSid=CA00000000000000000000000000000000&From=%2B15555550101&To=%2B15555550100",
+      headers: {
+        "content-type": "application/x-www-form-urlencoded",
+        "x-twilio-signature": signWebhook(FORM_PARAMS),
+      },
+      payload: new URLSearchParams(FORM_PARAMS).toString(),
     });
 
     expect(response.statusCode).toBe(200);
@@ -65,12 +80,12 @@ describe("POST /voice webhook", () => {
     const previous = process.env.PUBLIC_BASE_URL;
     delete process.env.PUBLIC_BASE_URL;
     try {
-      app = buildApp();
+      app = buildApp({ twilioAuthToken: TEST_AUTH_TOKEN });
       const response = await app.fastify.inject({
         method: "POST",
         url: "/voice",
         headers: { "content-type": "application/x-www-form-urlencoded" },
-        payload: "CallSid=CA00000000000000000000000000000000",
+        payload: new URLSearchParams(FORM_PARAMS).toString(),
       });
       expect(response.statusCode).toBe(500);
       expect(response.body).toContain("PUBLIC_BASE_URL");
@@ -81,13 +96,42 @@ describe("POST /voice webhook", () => {
     }
   });
 
+  it("returns a configuration error when TWILIO_AUTH_TOKEN is unavailable", async () => {
+    const previous = process.env.TWILIO_AUTH_TOKEN;
+    delete process.env.TWILIO_AUTH_TOKEN;
+    try {
+      app = buildApp({ publicBaseUrl: TEST_PUBLIC_BASE_URL });
+      const response = await app.fastify.inject({
+        method: "POST",
+        url: "/voice",
+        headers: {
+          "content-type": "application/x-www-form-urlencoded",
+          "x-twilio-signature": "anything",
+        },
+        payload: new URLSearchParams(FORM_PARAMS).toString(),
+      });
+      expect(response.statusCode).toBe(500);
+      expect(response.body).toContain("TWILIO_AUTH_TOKEN");
+    } finally {
+      if (previous !== undefined) {
+        process.env.TWILIO_AUTH_TOKEN = previous;
+      }
+    }
+  });
+
   it("refuses to emit TwiML when the public URL is not https", async () => {
-    app = buildApp({ publicBaseUrl: "http://localhost:3000" });
+    const baseUrl = "http://localhost:3000";
+    app = buildApp({ publicBaseUrl: baseUrl, twilioAuthToken: TEST_AUTH_TOKEN });
     const response = await app.fastify.inject({
       method: "POST",
       url: "/voice",
-      headers: { "content-type": "application/x-www-form-urlencoded" },
-      payload: "CallSid=CA00000000000000000000000000000000",
+      headers: {
+        "content-type": "application/x-www-form-urlencoded",
+        "x-twilio-signature": signWebhook(FORM_PARAMS, {
+          url: TEST_VOICE_WEBHOOK_URL.replace(TEST_PUBLIC_BASE_URL, baseUrl),
+        }),
+      },
+      payload: new URLSearchParams(FORM_PARAMS).toString(),
     });
     expect(response.statusCode).toBe(500);
     expect(response.body).toContain("must use https");
