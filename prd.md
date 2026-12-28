@@ -117,7 +117,7 @@ Payroll, multiple workplaces, calendar integrations, user accounts, languages ot
   - [ ] **P0.1.3** [HUMAN] Request the $25 code (form in the official rules: https://forms.gle/31np6HKwna7f36hx7). No fulfilment Dec 23 to Jan 4
   - [ ] **P0.1.4** [HUMAN] Upgrade the account and complete Conversation Relay onboarding in the Console
   - [ ] **P0.1.5** [HUMAN] Get LLM API access and set a spending limit
-- [ ] **P0.2** Repository (tests: T-01)
+- [x] **P0.2** Repository (tests: T-01)
   - [x] **P0.2.1** Create a public repo with an OSI license visible in the About section
   - [x] **P0.2.2** Add `.gitignore`, `.env.example` and a README stub
   - [x] **P0.2.3** Put `prd.md`, `sessionlog.md`, `AGENTS.md` and `check_progress.py` in the root
@@ -225,7 +225,7 @@ Tick a test only after it passes. Re-run automated tests after every change.
 | T-25 | Manual | Another person follows the README | Runs without extra help |
 
 ### Test results
-- [ ] **T-01** Clean install and no secrets
+- [x] **T-01** Clean install and no secrets
 - [ ] **T-02** State machine
 - [ ] **T-03** Tool validation
 - [ ] **T-04** Signature validation

@@ -75,3 +75,16 @@ Blocked: `- BLOCKED <ID> | reason | what is needed`
 - How to run: `npm install`, `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`
 - Waiting on the user: P0.1.1 to P0.1.5
 - Next 3 steps: verify T-01 in fresh clone and scan git history for secrets; tick T-01 and P0.2; start P0.3.1 DB schema and seed data
+
+- DONE T-01 | 2026-12-28 | Fresh clone from https://github.com/incognitoalpha/coverme.git into temp dir: npm install added 198 packages; typecheck, lint, test (1 passed) and build all passed. Scanned 6 commits: 0 tracked/history .env files; 0 hits for Twilio SID/key, GitHub token, Anthropic/OpenAI key, AWS key, private key, real Twilio auth token patterns
+
+## Handoff 5 | 2026-12-28
+- Reason: end of task
+- Current task: T-01 and P0.2 verified; next task P0.3.1
+- Done this session: P0.2.1, P0.2.2, P0.2.3, P0.2.4, P0.2, T-01
+- Files changed: prd.md, sessionlog.md
+- Decisions and why: T-01 run against the published remote to prove a fresh clone works
+- Failing tests or known bugs: none
+- How to run: `py -3 check_progress.py`; `npm install && npm run typecheck && npm run lint && npm test && npm run build`
+- Waiting on the user: P0.1.1 to P0.1.5
+- Next 3 steps: P0.3.1 DB schema and fictional seed data; P0.3.2 shift state machine; P0.3.3 LLM adapter and tools
