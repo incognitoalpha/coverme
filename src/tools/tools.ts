@@ -19,6 +19,8 @@ export interface ToolContext {
   workerId: string;
   /** Active outbound offer id for coworker calls. */
   offerId?: string;
+  /** Shift currently being discussed, when known by the server. */
+  shiftId?: string;
   /** Fixed timestamp for deterministic tests. */
   now?: Date;
 }
@@ -155,14 +157,13 @@ function invalidArguments(error: z.ZodError): ToolResult {
 }
 
 function shiftIdForContext(context: ToolContext): string | null {
-  if (!context.offerId) {
-    return null;
+  if (context.offerId) {
+    const offer = getOffer(context.db, context.offerId);
+    if (offer && offer.worker_id === context.workerId) {
+      return offer.shift_id;
+    }
   }
-  const offer = getOffer(context.db, context.offerId);
-  if (!offer || offer.worker_id !== context.workerId) {
-    return null;
-  }
-  return offer.shift_id;
+  return context.shiftId ?? null;
 }
 
 function handleGetShift(context: ToolContext, args: unknown): ToolResult {

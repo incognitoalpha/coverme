@@ -126,7 +126,7 @@ Payroll, multiple workplaces, calendar integrations, user accounts, languages ot
   - [x] **P0.3.1** Database schema and fictional seed data
   - [x] **P0.3.2** Shift state machine
   - [x] **P0.3.3** LLM adapter and tools with server-side validation
-  - [ ] **P0.3.4** Text chat simulator for both call types
+  - [x] **P0.3.4** Text chat simulator for both call types
   - [ ] **P0.3.5** System prompts for worker and coworker calls
 
 ### Phase 1: Live calls (Jan 4 to 10)

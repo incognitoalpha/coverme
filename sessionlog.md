@@ -130,3 +130,16 @@ Blocked: `- BLOCKED <ID> | reason | what is needed`
 - How to run: `npm test`, `npm run typecheck`, `npm run lint`, `py -3 check_progress.py`
 - Waiting on the user: P0.1.1 to P0.1.5 (Twilio/Devpost/LLM accounts)
 - Next 3 steps: P0.3.4 text chat simulator for both call types; P0.3.5 system prompts; tick P0.3 after T-02/T-03 and all subtasks
+
+- DONE P0.3.4 | 2026-12-28 | Added ChatSession text simulator (src/agent/chatSimulator.ts), interactive CLI `npm run chat -- worker|coworker` (src/cli/chat.ts), and prompts module wired in; `npm test` 36 passed incl worker absence, coworker accept, conditional and tool-error flows; CLI smoke with LLM_PROVIDER=mock and /exit started and exited cleanly for both modes
+
+## Handoff 9 | 2026-12-28
+- Reason: end of task
+- Current task: P0.3.4 verified; next task P0.3.5
+- Done this session: P0.2.1-P0.2.4, P0.2, T-01, P0.3.1, P0.3.2, T-02, P0.3.3, T-03, P0.3.4
+- Files changed: package.json, package-lock.json, src/agent/prompts.ts, src/agent/chatSimulator.ts, src/cli/chat.ts, src/tools/tools.ts, test/chatSimulator.test.ts, prd.md, sessionlog.md
+- Decisions and why: simulator is provider-agnostic; passes message snapshots to providers so tests can inspect history; logs end_call/request_human against known shift context; CLI uses in-memory seeded DB and .env if present
+- Failing tests or known bugs: none
+- How to run: `npm test`; `npm run chat -- worker`; `npm run chat -- coworker` (needs LLM values in .env for real replies)
+- Waiting on the user: P0.1.1 to P0.1.5
+- Next 3 steps: P0.3.5 add prompt tests and verify worker/coworker prompts; tick P0.3 with evidence; commit/push
