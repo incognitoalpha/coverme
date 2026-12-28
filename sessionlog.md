@@ -36,3 +36,16 @@ Blocked: `- BLOCKED <ID> | reason | what is needed`
 - How to run: `py -3 check_progress.py`; tests not set up until P0.2.4
 - Waiting on the user: P0.1.1 to P0.1.5 (Twilio account, Devpost registration, $25 code form, account upgrade/Conversation Relay onboarding, LLM API access)
 - Next 3 steps: P0.2.2 add .gitignore/.env.example/README stub; P0.2.3 commit prd/sessionlog/AGENTS/check_progress in root; P0.2.4 set up TypeScript, linting and test runner
+
+- DONE P0.2.2 | 2026-12-28 | Added .gitignore (ignores .env, node_modules, dist, data, logs), .env.example with placeholder-only values, README stub; `git check-ignore -v .env` reported .gitignore:10:.env and .env.example remains tracked-eligible
+
+## Handoff 2 | 2026-12-28
+- Reason: end of task
+- Current task: P0.2.2 done; next task P0.2.3
+- Done this session: P0.2.1, P0.2.2
+- Files changed: .gitignore, .env.example, README.md, prd.md, sessionlog.md
+- Decisions and why: .gitignore ignores .env and .env.* but re-includes .env.example
+- Failing tests or known bugs: none
+- How to run: `py -3 check_progress.py`
+- Waiting on the user: P0.1.1 to P0.1.5
+- Next 3 steps: P0.2.3 commit prd/sessionlog/AGENTS/check_progress; P0.2.4 TypeScript/lint/test setup; P0.3.1 DB schema and seed data
