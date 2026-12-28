@@ -132,7 +132,7 @@ Payroll, multiple workplaces, calendar integrations, user accounts, languages ot
 ### Phase 1: Live calls (Jan 4 to 10)
 - [ ] **P1.1** Inbound call (tests: T-04, T-05)
   - [x] **P1.1.1** Public HTTPS and WSS tunnel
-  - [ ] **P1.1.2** Voice webhook returning Conversation Relay TwiML
+  - [x] **P1.1.2** Voice webhook returning Conversation Relay TwiML
   - [ ] **P1.1.3** Validate `X-Twilio-Signature` on the webhook and the WebSocket
   - [ ] **P1.1.4** [HUMAN] Approve and buy a US voice number
 - [ ] **P1.2** Conversation (tests: T-06, T-07)

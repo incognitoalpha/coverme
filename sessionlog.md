@@ -170,3 +170,16 @@ Blocked: `- BLOCKED <ID> | reason | what is needed`
 - How to run: `npm run build && node dist/index.js`; `cloudflared tunnel --url http://127.0.0.1:3000 --no-autoupdate` (or `npm run tunnel` once cloudflared is on PATH); `npm test`; `py -3 check_progress.py`
 - Waiting on the user: P0.1.1-P0.1.5; P1.1.4 [HUMAN] approve and buy a US voice number
 - Next 3 steps: P1.1.2 voice webhook returning Conversation Relay TwiML (check Twilio docs for attributes); P1.1.3 validate X-Twilio-Signature on webhook and WebSocket (T-04); P1.2.1 handle setup/prompt/interrupt/dtmf/error messages
+
+- DONE P1.1.2 | 2026-12-28 | Added POST /voice webhook (src/app.ts) building Conversation Relay TwiML with Twilio SDK (src/voice/twiml.ts): wss URL from https PUBLIC_BASE_URL, welcomeGreeting "Hi, this is CoverMe, an AI assistant. How can I help with your shift?", language en-US, interruptible any, dtmfDetection true; returns 500 when PUBLIC_BASE_URL missing or not https; test/voiceWebhook.test.ts 6 tests; live POST http://127.0.0.1:3111/voice on built server returned expected TwiML; npm test 9 files 48 passed, typecheck/lint/build passed
+
+## Handoff 12 | 2026-12-28
+- Reason: end of task
+- Current task: P1.1.2 verified; next task P1.1.3 validate X-Twilio-Signature on webhook and WebSocket (T-04)
+- Done this session: P1.1.1, P1.1.2 (Phase 0 agent work completed earlier in session)
+- Files changed: src/voice/twiml.ts, src/app.ts, src/index.ts, test/voiceWebhook.test.ts, prd.md, sessionlog.md
+- Decisions and why: Twilio SDK VoiceResponse generated and escapes TwiML; public base URL must be https so relay WebSocket is wss; formbody registered now for Twilio POST params; greeting explicitly discloses AI per R2; route returns 500 on missing/non-https PUBLIC_BASE_URL so misconfiguration is obvious
+- Failing tests or known bugs: none; no real Twilio call placed yet (needs P0.1.x/P1.1.4)
+- How to run: `npm test`; `npm run build`; set PORT (default 3000) and PUBLIC_BASE_URL, `node dist/index.js`, then POST form-encoded /voice; `cloudflared tunnel --url http://127.0.0.1:3000 --no-autoupdate`
+- Waiting on the user: P0.1.1-P0.1.5; P1.1.4 [HUMAN] approve and buy a US voice number
+- Next 3 steps: P1.1.3 validate X-Twilio-Signature on POST /voice and on `/ws` upgrade, verify T-04; P1.2.1 handle setup/prompt/interrupt/dtmf/error WebSocket messages; P1.2.2 stream reply tokens with last: true
