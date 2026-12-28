@@ -102,3 +102,17 @@ Blocked: `- BLOCKED <ID> | reason | what is needed`
 - How to run: `npm test`, `npm run db:seed`, `py -3 check_progress.py`
 - Waiting on the user: P0.1.1 to P0.1.5
 - Next 3 steps: P0.3.2 shift state machine; verify T-02; P0.3.3 LLM adapter and tools
+
+- DONE P0.3.2 | 2026-12-28 | Added src/domain/shiftStateMachine.ts with explicit transition table, atomic transitions with event logging, role/worker validation for FILLED, and helpers for absence/filling/approval/unfilled/cancel; `npm test` 16 passed, typecheck and lint passed
+- DONE T-02 | 2026-12-28 | test/stateMachine.test.ts exercises all 13 valid and 36 invalid transition pairs plus terminal states, bad workers, missing shifts and event logs; `npm test` passed (3 files, 16 tests)
+
+## Handoff 7 | 2026-12-28
+- Reason: end of task
+- Current task: P0.3.2 and T-02 verified; next task P0.3.3
+- Done this session: P0.2.1-P0.2.4, P0.2, T-01, P0.3.1, P0.3.2, T-02
+- Files changed: src/domain/shiftStateMachine.ts, test/stateMachine.test.ts, prd.md, sessionlog.md
+- Decisions and why: transition table ASSIGNED->OPEN/CANCELLED, OPEN->FILLING/UNFILLED/CANCELLED, FILLING->FILLED/PENDING_APPROVAL/UNFILLED/CANCELLED, PENDING_APPROVAL->FILLED/FILLING/UNFILLED/CANCELLED; terminal states FILLED/UNFILLED/CANCELLED; FILLED requires an existing worker with matching role
+- Failing tests or known bugs: none; note untracked sensitive-looking file 'Akasa Air e-boarding pass - LEGK6E - Sarthak.jpeg' appeared in the workspace and was NOT committed
+- How to run: `npm test`, `npm run typecheck`, `npm run lint`, `py -3 check_progress.py`
+- Waiting on the user: P0.1.1 to P0.1.5
+- Next 3 steps: P0.3.3 LLM adapter and tools with server-side validation; verify T-03; P0.3.4 text chat simulator
