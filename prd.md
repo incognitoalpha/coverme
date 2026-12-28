@@ -123,7 +123,7 @@ Payroll, multiple workplaces, calendar integrations, user accounts, languages ot
   - [x] **P0.2.3** Put `prd.md`, `sessionlog.md`, `AGENTS.md` and `check_progress.py` in the root
   - [x] **P0.2.4** Set up TypeScript, linting and a test runner
 - [ ] **P0.3** Core logic without phone calls (tests: T-02, T-03)
-  - [ ] **P0.3.1** Database schema and fictional seed data
+  - [x] **P0.3.1** Database schema and fictional seed data
   - [ ] **P0.3.2** Shift state machine
   - [ ] **P0.3.3** LLM adapter and tools with server-side validation
   - [ ] **P0.3.4** Text chat simulator for both call types

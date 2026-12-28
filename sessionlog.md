@@ -89,3 +89,16 @@ Blocked: `- BLOCKED <ID> | reason | what is needed`
 - How to run: `py -3 check_progress.py`; `npm install && npm run typecheck && npm run lint && npm test && npm run build`
 - Waiting on the user: P0.1.1 to P0.1.5
 - Next 3 steps: P0.3.1 DB schema and fictional seed data; P0.3.2 shift state machine; P0.3.3 LLM adapter and tools
+
+- DONE P0.3.1 | 2026-12-28 | Added SQLite schema via better-sqlite3 (workers, shifts, offers, events, constraints, one accepted-offer-per-shift partial unique index), fictional 555-01xx seed data (5 workers, 3 shifts), `npm run db:seed` seeded ./data/coverme.db; `npm test` 7 passed, typecheck and lint passed
+
+## Handoff 6 | 2026-12-28
+- Reason: end of task
+- Current task: P0.3.1 done; next task P0.3.2
+- Done this session: P0.2.1-P0.2.4, P0.2, T-01, P0.3.1
+- Files changed: package.json, package-lock.json, src/domain/types.ts, src/db/schema.ts, src/db/database.ts, src/db/seed.ts, src/db/seed-cli.ts, test/db.test.ts, prd.md, sessionlog.md
+- Decisions and why: better-sqlite3 for synchronous transactions; ISO UTC strings for times; partial unique index guarantees at most one ACCEPTED offer per shift at DB level; seed always uses fictional 555-01xx numbers
+- Failing tests or known bugs: none
+- How to run: `npm test`, `npm run db:seed`, `py -3 check_progress.py`
+- Waiting on the user: P0.1.1 to P0.1.5
+- Next 3 steps: P0.3.2 shift state machine; verify T-02; P0.3.3 LLM adapter and tools
