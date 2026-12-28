@@ -116,3 +116,17 @@ Blocked: `- BLOCKED <ID> | reason | what is needed`
 - How to run: `npm test`, `npm run typecheck`, `npm run lint`, `py -3 check_progress.py`
 - Waiting on the user: P0.1.1 to P0.1.5
 - Next 3 steps: P0.3.3 LLM adapter and tools with server-side validation; verify T-03; P0.3.4 text chat simulator
+
+- DONE P0.3.3 | 2026-12-28 | Added LLM adapter (src/llm: provider interface, Anthropic fetch adapter with tool_use/tool_result conversion, Mock provider, env factory), offer/booking domain (createOffer, eligible workers, transactional accept/decline/conditional), and 5 tools (get_shift, report_absence, respond_to_offer, request_human, end_call) with zod strict validation and server-derived context; `npm test` 32 passed, typecheck/lint passed
+- DONE T-03 | 2026-12-28 | test/tools.test.ts proves unknown shift and another worker's shift are refused by get_shift/report_absence with no state change, wrong call type/offer refused, argument validation enforced; `npm test` 5 files, 32 tests passed
+
+## Handoff 8 | 2026-12-28
+- Reason: end of task
+- Current task: P0.3.3 and T-03 verified; next task P0.3.4
+- Done this session: P0.2.1-P0.2.4, P0.2, T-01, P0.3.1, P0.3.2, T-02, P0.3.3, T-03
+- Files changed: package.json, package-lock.json, src/llm/*, src/domain/offers.ts, src/domain/booking.ts, src/domain/index.ts, src/tools/tools.ts, test/tools.test.ts, test/llm.test.ts, prd.md, sessionlog.md
+- Decisions and why: call context workerId/offerId is always server-derived; tools validate with zod and never trust LLM ids; coworker get_shift returns only safe shift fields (no assigned worker or absence reason); Anthropic API called via fetch so no SDK needed; mock provider enables offline deterministic tests
+- Failing tests or known bugs: none
+- How to run: `npm test`, `npm run typecheck`, `npm run lint`, `py -3 check_progress.py`
+- Waiting on the user: P0.1.1 to P0.1.5 (Twilio/Devpost/LLM accounts)
+- Next 3 steps: P0.3.4 text chat simulator for both call types; P0.3.5 system prompts; tick P0.3 after T-02/T-03 and all subtasks

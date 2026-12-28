@@ -125,7 +125,7 @@ Payroll, multiple workplaces, calendar integrations, user accounts, languages ot
 - [ ] **P0.3** Core logic without phone calls (tests: T-02, T-03)
   - [x] **P0.3.1** Database schema and fictional seed data
   - [x] **P0.3.2** Shift state machine
-  - [ ] **P0.3.3** LLM adapter and tools with server-side validation
+  - [x] **P0.3.3** LLM adapter and tools with server-side validation
   - [ ] **P0.3.4** Text chat simulator for both call types
   - [ ] **P0.3.5** System prompts for worker and coworker calls
 
@@ -227,7 +227,7 @@ Tick a test only after it passes. Re-run automated tests after every change.
 ### Test results
 - [x] **T-01** Clean install and no secrets
 - [x] **T-02** State machine
-- [ ] **T-03** Tool validation
+- [x] **T-03** Tool validation
 - [ ] **T-04** Signature validation
 - [ ] **T-05** Greeting
 - [ ] **T-06** Absence report
