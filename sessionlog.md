@@ -157,3 +157,16 @@ Blocked: `- BLOCKED <ID> | reason | what is needed`
 - How to run: `npm install`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run db:seed`, `npm run chat -- worker|coworker`, `py -3 check_progress.py`
 - Waiting on the user: P0.1.1-P0.1.5 (Twilio account, Devpost registration, $25 code form, account upgrade/Conversation Relay onboarding, LLM API access/spending limit)
 - Next 3 steps: user completes P0.1.x; P1.1.1 public HTTPS/WSS tunnel; P1.1.2 Conversation Relay webhook; P1.1.3 Twilio signature validation
+
+- DONE P1.1.1 | 2026-12-28 | Installed Fastify app scaffold (src/app.ts) with GET /health and WebSocket route /ws, start server via src/index.ts, added `npm run tunnel` (cloudflared quick tunnel, binary installed via winget at C:\Program Files (x86)\cloudflared\cloudflared.exe); test/server.test.ts covers /health and WS open/404; verified public tunnel https://streams-revelation-list-biol.trycloudflare.com returned {"status":"ok","service":"coverme"} and wss://streams-revelation-list-biol.trycloudflare.com/ws opened successfully; `npm test` 8 files 42 passed, typecheck/lint/build passed. Note: quick tunnel URL is ephemeral and changes on restart; configure it as PUBLIC_BASE_URL for P1.1.2/Twilio console
+
+## Handoff 11 | 2026-12-28
+- Reason: end of task
+- Current task: P1.1.1 verified; next task P1.1.2 voice webhook returning Conversation Relay TwiML
+- Done this session: P1.1.1 (Phase 0 agent work was already done earlier in session)
+- Files changed: package.json, package-lock.json, src/app.ts, src/index.ts, test/server.test.ts, prd.md, sessionlog.md
+- Decisions and why: Fastify with @fastify/formbody for webhooks; raw `ws` WebSocketServer with noServer + upgrade handler so P1.1.3 can validate Twilio signature on the upgrade request; `/ws` is a placeholder until P1.2 implements protocol; cloudflared quick tunnel requires no account but URL changes every restart
+- Failing tests or known bugs: none; quick tunnel needs a few seconds before first request; run cloudflared with `--no-autoupdate` (it logs output to stderr)
+- How to run: `npm run build && node dist/index.js`; `cloudflared tunnel --url http://127.0.0.1:3000 --no-autoupdate` (or `npm run tunnel` once cloudflared is on PATH); `npm test`; `py -3 check_progress.py`
+- Waiting on the user: P0.1.1-P0.1.5; P1.1.4 [HUMAN] approve and buy a US voice number
+- Next 3 steps: P1.1.2 voice webhook returning Conversation Relay TwiML (check Twilio docs for attributes); P1.1.3 validate X-Twilio-Signature on webhook and WebSocket (T-04); P1.2.1 handle setup/prompt/interrupt/dtmf/error messages

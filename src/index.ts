@@ -1,3 +1,25 @@
-import { health } from "./health.js";
+import { existsSync } from "node:fs";
+import { buildApp } from "./app.js";
 
-console.log(JSON.stringify(health()));
+if (existsSync(".env")) {
+  process.loadEnvFile(".env");
+}
+
+const port = Number(process.env.PORT ?? 3000);
+const host = process.env.HOST ?? "0.0.0.0";
+
+const app = buildApp({ logger: true });
+
+async function shutdown(): Promise<void> {
+  await app.close();
+  process.exit(0);
+}
+
+process.on("SIGINT", () => {
+  void shutdown();
+});
+process.on("SIGTERM", () => {
+  void shutdown();
+});
+
+await app.fastify.listen({ port, host });
